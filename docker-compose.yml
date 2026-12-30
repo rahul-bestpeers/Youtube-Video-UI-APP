@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    ports:
+      - "8000:8000"
+    volumes:
+      - downloads:/data/downloads
+    restart: unless-stopped
+
+  # Optional: public HTTPS URL without opening ports.
+  # 1. Create a tunnel in the Cloudflare Zero Trust dashboard, point it at http://backend:8000
+  # 2. Put its token in .env as CLOUDFLARE_TUNNEL_TOKEN
+  # 3. docker compose --profile tunnel up -d
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   command: tunnel --no-autoupdate run
+  #   environment:
+  #     - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:-}
+  #   depends_on:
+  #     - backend
+  #   restart: unless-stopped
+  #   profiles: ["tunnel"]
+
+volumes:
+  downloads:
